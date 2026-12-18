@@ -1,12 +1,15 @@
-
-main {
-  background-image: url('/src/assets/home2.png');
+.app {
   min-height: 100vh;
+  background-image: url('/src/assets/home2.png');
   background-color: #E6F5FE;
   background-size: 100% auto;
   background-position: center top;
   background-repeat: no-repeat;
   background-attachment: scroll;
+}
+
+main {
+  min-height: 100vh;
 }
 .counter {
   font-size: 16px;

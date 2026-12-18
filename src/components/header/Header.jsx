@@ -1,22 +1,27 @@
-import arenaesportelogo from '../../assets/arenaesportelogo.svg'
-import './Header.css'
+import { Link, NavLink } from 'react-router-dom';
+import arenaesportelogo from '../../assets/arenaesportelogo.svg';
+import './Header.css';
+
 const Header = () => {
   return (
-    <header>
-         <header className="header">
-      <a href="#inicio" className="header-logo">
-         <img src={arenaesportelogo} alt="Logo da Arena VIVA" />
-      </a>
+    <header className="header">
+      <Link to={'/'} className="header-logo">
+        <img src={arenaesportelogo} alt="Logo da Arena Esporte" />
+      </Link>
 
-      <nav className="header-nav">
-        <a href="#">Início</a>
-        <a href="#diferenciais">Diferenciais</a>
-        <a href="#modalidades">Modalidades</a>
-        <a href="#cadastro">Cadastro</a>
+      <nav className="header-nav" aria-label="Navegação principal">
+        <NavLink to={'/'} end>Início</NavLink>
+        <Link to={'/#modalidades'}>Modalidades</Link>
+        <Link to={'/#diferenciais'}>Diferenciais</Link>
+        <NavLink to={'/clima'}>Clima</NavLink>
+        <NavLink to={'/posts'}>Publicações</NavLink>
       </nav>
-    </header>
-    </header>
-  )
-}
 
-export default Header
+      <NavLink to={'/cadastro'} className="header-cta">
+        Cadastro
+      </NavLink>
+    </header>
+  );
+};
+
+export default Header;

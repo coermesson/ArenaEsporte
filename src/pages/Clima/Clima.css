@@ -1,0 +1,522 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+/* Estrutura geral */
+
+.clima {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 24px 20px 32px;
+  font-family: 'Inter', sans-serif;
+  color: #202820;
+}
+
+.clima *,
+.clima *::before,
+.clima *::after {
+  box-sizing: border-box;
+}
+
+.clima-conteudo {
+  width: 100%;
+  max-width: 1080px;
+  height: auto;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Introdução */
+.clima-introducao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: #ffffff;
+  padding: 1.75rem 1.5rem;
+  background-color: #F7A169;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.clima-introducao-texto {
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+}
+
+.clima-etiqueta,
+.clima-secao-etiqueta {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.clima-etiqueta {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.clima-introducao h1 {
+  margin: 0;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.clima-introducao p {
+  max-width: 500px;
+  margin: 10px auto 0;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.clima-introducao-local {
+  flex-shrink: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+.clima-introducao-local span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  opacity: 0.85;
+}
+
+.clima-introducao-local strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Painel principal */
+.clima-painel {
+  align-self: flex-start;
+  width: 100%;
+  height: fit-content;
+  min-height: 0;
+  padding: 24px 28px 18px;
+  background: #ffffff;
+
+}
+
+.clima-atual-cabecalho,
+.clima-detalhes-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.clima-secao-etiqueta {
+  margin-bottom: 4px;
+  color: #708176;
+}
+
+.clima-atual h2,
+.clima-detalhes h2 {
+  margin: 0;
+  color: #1F1F1F;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Indicador de dia ou noite */
+.clima-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  color: #1F1F1F;
+  background: #edf4ef;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.clima-status-icone {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+/* Temperatura atual */
+.clima-temperatura {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0 24px;
+}
+
+.clima-temperatura-principal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.clima-temperatura-principal > strong {
+  color: #1F1F1F;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 112px;
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+.clima-temperatura-principal > strong span {
+  font-size: 68px;
+  vertical-align: top;
+}
+
+.clima-condicao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clima-condicao > span {
+  color: #1F1F1F;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.clima-sensacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clima-sensacao-icone {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.clima-sensacao small {
+  color: #657269;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.clima-temperatura-local {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.clima-local-icone {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.clima-local-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.clima-local-texto span {
+  color: #1F1F1F;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.clima-local-texto small {
+  color: #7d8981;
+  font-size: 12px;
+}
+
+/* Indicadores meteorológicos */
+.clima-detalhes {
+  padding-top: 20px;
+  border-top: 1px solid #ecefed;
+}
+
+.clima-detalhes-unidade {
+  color: #7d8981;
+  font-size: 11px;
+}
+
+.clima-indicadores {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.clima-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 12px;
+  background: #f8faf9;
+  border-radius: 10px;
+}
+
+.clima-indicador-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clima-indicador-icone {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+.clima-indicador-titulo {
+  overflow: hidden;
+  color: #5f6d64;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clima-indicador-valor {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #1F1F1F;
+}
+
+.clima-indicador-valor strong {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.clima-indicador-valor span {
+  color: #758178;
+  font-size: 11px;
+}
+
+.clima-indicador-descricao {
+  color: #89938c;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+/* Rodapé */
+.clima-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #ecefed;
+  color: #87928a;
+  font-size: 11px;
+}
+
+/* Carregamento e mensagem de erro */
+.clima-mensagem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 160px;
+  padding: 28px 20px;
+  background: #ffffff;
+  border: 1px solid #e3e8e4;
+  border-radius: 12px;
+  color: #657269;
+  font-size: 13px;
+}
+
+.clima-carregamento {
+  width: 26px;
+  height: 26px;
+  border: 3px solid #e3ebe5;
+  border-top-color: #1F1F1F;
+  border-radius: 50%;
+  animation: clima-girar 0.8s linear infinite;
+}
+
+@keyframes clima-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.clima-mensagem-erro {
+  color: #9c3939;
+}
+
+.clima-mensagem-erro button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #193d32;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .clima-indicadores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  .clima {
+    padding: 18px 14px 24px;
+  }
+
+  .clima-introducao {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px 20px;
+  }
+
+  .clima-introducao-local {
+    text-align: left;
+  }
+
+  .clima-painel {
+    padding: 18px 16px 14px;
+  }
+
+  .clima-temperatura {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px 0;
+  }
+
+  .clima-temperatura-principal > strong {
+    font-size: 88px;
+  }
+
+  .clima-temperatura-principal > strong span {
+    font-size: 54px;
+  }
+
+  .clima-local-icone {
+    width: 46px;
+    height: 46px;
+  }
+
+  .clima-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .clima-rodape {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+/* Pinos superiores */
+
+/* Cartão de condições atuais */
+.clima-atual {
+  position: relative;
+  padding: 42px 20px 0;
+  background: #ffffff;
+}
+
+/* Pinos superiores */
+.post-detalhe-pinos {
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  right: 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  pointer-events: none;
+}
+
+/* Aparência dos pinos */
+.post-detalhe-pinos span {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #c7cdd0 25%,
+    #737e83 55%,
+    #e6eaec 78%,
+    #929da2 100%
+  );
+
+  border: 1px solid #8d999e;
+
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.9),
+    inset -1px -1px 2px rgba(0, 0, 0, 0.25),
+    0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Ajuste para celular */
+@media (max-width: 600px) {
+  .clima-atual {
+    padding: 38px 0 0;
+  }
+
+  .post-detalhe-pinos {
+    left: 8px;
+    right: 8px;
+  }
+}
+
+
+.clima-recomendacao {
+  padding: 24px 28px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.clima-recomendacao h2 {
+  margin: 8px 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.clima-recomendacao p {
+  margin: 0;
+  line-height: 1.6;
+  color: #555;
+}

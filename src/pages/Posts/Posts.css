@@ -1,0 +1,265 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+/* Estrutura geral */
+
+.posts {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 70vh;
+  padding: 24px 20px 32px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  font-family: 'Inter', sans-serif;
+  color: #202820;
+}
+
+.posts *,
+.posts *::before,
+.posts *::after {
+  box-sizing: border-box;
+}
+
+/* Introdução isolada */
+
+.posts-introducao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 1080px;
+  padding: 1.75rem 1.5rem;
+
+  background-color: #F7A169;
+  color: #ffffff;
+  text-align: center;
+}
+
+.posts-introducao-texto {
+  width: 100%;
+  max-width: 620px;
+}
+
+.posts-etiqueta {
+  display: block;
+  margin-bottom: 8px;
+
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.posts-introducao h1 {
+  margin: 0;
+
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.posts-introducao p {
+  max-width: 500px;
+  margin: 10px auto 0;
+
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* Mural de publicações */
+
+.posts-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 30px 28px;
+
+  border: 10px solid #1f493b;
+
+  background-color: #549667;
+  background-image:
+    radial-gradient(rgba(92, 61, 30, 0.18) 1px, transparent 0),
+    radial-gradient(rgba(255, 235, 205, 0.25) 1px, transparent 0);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+
+  box-shadow:
+    inset 0 0 25px rgba(0, 0, 0, 0.25),
+    0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Mensagens de carregamento e erro */
+
+.posts-status {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px 22px;
+
+  background: #fffdf7;
+  color: #222222;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Grade de publicações */
+
+.posts-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Cartões */
+
+.post-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 190px;
+  padding: 28px 20px 20px;
+
+  background: #fffdf7;
+  border-radius: 2px;
+
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: 3px 6px 14px rgba(0, 0, 0, 0.22);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.post-card:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+
+.post-card:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+.post-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 6px 12px 20px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+/* Alfinetes */
+
+.post-pin {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle at 35% 35%, #fd946b, #e43d0a);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.4);
+}
+
+.post-card:nth-child(even) .post-pin {
+  background: radial-gradient(circle at 35% 35%, #ce80fc, #1864ab);
+}
+
+/* Categoria */
+
+.post-categoria {
+  display: inline-block;
+  padding: 3px 7px;
+
+  border: 1.5px solid #b03a2e;
+  border-radius: 3px;
+
+  color: #b03a2e;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* Título */
+
+.post-card h2 {
+  margin: 12px 0 9px;
+
+  color: #222222;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+/* Descrição */
+
+.post-card p {
+  margin: 0;
+
+  color: #444444;
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  .posts-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Celular */
+
+@media (max-width: 600px) {
+  .posts {
+    padding: 18px 14px 24px;
+  }
+
+  .posts-introducao {
+    padding: 22px 20px;
+  }
+
+  .posts-container {
+    padding: 22px 16px;
+    border-width: 8px;
+  }
+
+  .posts-lista {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .post-card {
+    min-height: 0;
+    padding: 28px 18px 20px;
+  }
+
+  .post-card:nth-child(odd),
+  .post-card:nth-child(even) {
+    transform: rotate(0deg);
+  }
+
+  .post-card:hover {
+    transform: translateY(-3px);
+  }
+}

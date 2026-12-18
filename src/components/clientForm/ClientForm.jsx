@@ -2,6 +2,8 @@ import { useState } from 'react';
 import Button from '../button/Button';
 import './ClientForm.css';
 
+
+
 function CadastroForm({ modalidades }) {
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
